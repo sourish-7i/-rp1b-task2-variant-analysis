@@ -214,11 +214,11 @@ However, agreement between callers should not be interpreted as proof of accurac
 
 ### 2.6 Validation of the simulated combined VCF
 
-The combined simulated VCF was compared against the known *E. coli* mutation truth set.
+The combined simulated VCF was compared against the known *E. coli* mutation truth set to evaluate the performance of the pipeline.
 
 #### SNP validation
 
-| Metric | Result |
+| **Metric** | **Result** |
 |---|---:|
 | True positives | 294 |
 | False positives | 0 |
@@ -230,19 +230,23 @@ The combined pipeline retained the high SNP precision and recall observed in the
 
 #### Indel validation
 
-Using the later exact-matching procedure:
+For Part 2, an additional, stricter indel validation procedure was applied. Unlike the Part 1 approach, which allowed a positional difference of up to 10 bp when matching indels, this procedure required the position, indel type and inserted or deleted sequence to match exactly.
 
-| Metric | Result |
+The results were:
+
+| **Metric** | **Result** |
 |---|---:|
 | Exact indel matches | 13 |
 | Unmatched calls | 7 |
 | Unmatched truth indels | 7 |
-| Preliminary precision | 65% |
-| Preliminary recall | 65% |
+| Precision | 65% |
+| Recall | 65% |
 
-The SNP results demonstrate strong performance on the controlled simulated dataset. In contrast, indel validation remained less successful under exact matching. This reinforces the importance of considering variant representation and matching criteria when evaluating indel calls.
+The lower precision and recall compared with the earlier Part 1 results reflect the stricter matching criteria used here. Indel representation in VCF files, including anchoring and differences in positioning, can affect exact comparisons. Consequently, some biologically equivalent events may not be recognised as exact matches.
 
-The simulated comparison also showed that the combined VCF contained 314 variants, of which 310 were supported by both callers and four were supported only by Bcftools. The combined output therefore retained the calls from both methods, although in this dataset it did not add variants beyond the Bcftools call set.
+These values should therefore be interpreted as results of the exact-matching procedure rather than directly compared with the more permissive Part 1 estimates.
+
+The simulated comparison also showed that the combined VCF contained 314 variants, of which 310 were supported by both callers and four were supported only by Bcftools. Since Snippy contributed no additional calls in this dataset, the combined output contained the same number of variants as the Bcftools call set.
 
 ---
 
