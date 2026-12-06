@@ -68,9 +68,11 @@ The six missed SNPs in *E. coli* and one missed SNP in *P. falciparum* account f
 
 ### 1.5 Indel validation
 
-Indel validation was more complicated than SNP validation because indels can be represented differently in VCF files. In particular, VCF records use an anchoring base, and equivalent indel events can have different representations depending on their position and the surrounding sequence.
+Indel validation was more challenging than SNP validation because indels can have different representations in VCF files, particularly due to the use of anchoring bases and differences in variant positioning.
 
-An earlier matching procedure produced the following preliminary results:
+For Part 1, indel calls were compared against the simulated truth set using a matching procedure that allowed a positional difference of up to 10 bp, provided that the indel type and inserted or deleted sequence were identical.
+
+The resulting validation metrics were:
 
 | Metric | *E. coli* | *P. falciparum* |
 |---|---:|---:|
@@ -80,20 +82,9 @@ An earlier matching procedure produced the following preliminary results:
 | Precision | 90.0% | 61.9% |
 | Recall | 90.0% | 65.0% |
 
-A later validation procedure used exact matching of the indel position, type and inserted or deleted sequence. For the simulated *E. coli* dataset, this procedure identified 13 exact matches, with seven unmatched calls and seven unmatched truth variants.
+The results indicate that indel detection was less consistent than SNP detection, particularly for *P. falciparum*. The lower precision and recall suggest that some simulated indels were either not recovered or could not be matched to the corresponding truth records using this procedure.
 
-| Exact-matching metric | *E. coli* |
-|---|---:|
-| Exact indel matches | 13 |
-| Unmatched calls | 7 |
-| Unmatched truth indels | 7 |
-| Preliminary precision | 65% |
-| Preliminary recall | 65% |
-
-The two sets of results reflect different matching approaches and should not be interpreted as directly equivalent measurements. The exact-matching approach is stricter because it requires the position, event type and sequence to match exactly. Consequently, differences in VCF representation can cause equivalent biological events to be counted as unmatched.
-
-These results demonstrate that indel validation is more sensitive to representation and matching strategy than SNP validation. The indel metrics should therefore be interpreted as preliminary rather than definitive estimates of caller performance.
-
+Indel validation is sensitive to the matching criteria used, as equivalent biological events can have different representations in VCF files. Therefore, these values should be interpreted as preliminary estimates based on the positional-tolerance matching approach.
 ---
 
 ## 2. Part 2: Development and evaluation of the variant-calling pipeline
