@@ -218,6 +218,18 @@ samtools tview -d T -p {chrom}:{pos} {bam} {reference}
 
 The visual inspection was used to assess whether the read alignments supported the assigned caller-agreement confidence scores.
 
+## 12. Real-data mapping statistics
+
+After mapping and indexing the real E. coli BAM file, mapping statistics were obtained using Samtools.
+
+**Command executed in the CLIMB terminal:**
+
+```bash
+samtools flagstat results/part2/bcftools/Ecoli_real.sorted.bam
+```
+
+The output was used to record the total number of reads, mapped reads, mapping rate, properly paired reads, supplementary alignments and singletons.
+
 ---
 
 **Implementation note:** Variant comparison, VCF combination, support-score assignment and precision/recall calculations were implemented in Python. The command snippets above describe the external tools called by the notebook, with file paths represented by the Python variables used in the implementation.
